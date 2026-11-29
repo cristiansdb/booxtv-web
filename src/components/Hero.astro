@@ -1,9 +1,10 @@
 ---
 // src/components/Hero.astro
 import contenido from "../data/contenido.json";
-const { hero, site } = contenido;
+import { contacto } from "../lib/contacto";
+const { hero } = contenido;
 
-const trial = site.whatsappLink; // canal de WhatsApp de BooxTV
+const trial = contacto(Astro.url).link("Hola, quiero mi prueba gratis de BooxTV");
 
 // Muro de pósters: cinco columnas que se desplazan muy lento, en direcciones alternas.
 const posters = [

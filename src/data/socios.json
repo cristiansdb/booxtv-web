@@ -1,0 +1,55 @@
+{
+  "_instrucciones": "Una entrada por socio. La página queda en booxtv.com/s/<codigo>. whatsapp: 52 + 10 dígitos, sin espacios ni signos (ej. 5212223334444 o 522223334444). Si whatsapp está vacío, esa página no se publica.",
+  "socios": [
+    {
+      "codigo": "01",
+      "nombre": "Carlos",
+      "whatsapp": "522224979397"
+    },
+    {
+      "codigo": "02",
+      "nombre": "Michelle",
+      "whatsapp": "522382764327"
+    },
+    {
+      "codigo": "03",
+      "nombre": "Julián",
+      "whatsapp": "525667869665"
+    },
+    {
+      "codigo": "04",
+      "nombre": "Alan",
+      "whatsapp": "522381717667"
+    },
+    {
+      "codigo": "05",
+      "nombre": "Johanna",
+      "whatsapp": "522212601902"
+    },
+    {
+      "codigo": "06",
+      "nombre": "Luis",
+      "whatsapp": "522381525171"
+    },
+    {
+      "codigo": "07",
+      "nombre": "Arturo",
+      "whatsapp": "525645072073"
+    },
+    {
+      "codigo": "08",
+      "nombre": "Arturo",
+      "whatsapp": "522382218516"
+    },
+    {
+      "codigo": "09",
+      "nombre": "Rubí",
+      "whatsapp": "522381093303"
+    },
+    {
+      "codigo": "10",
+      "nombre": "",
+      "whatsapp": "528444933603"
+    }
+  ]
+}

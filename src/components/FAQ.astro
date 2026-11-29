@@ -1,6 +1,7 @@
 ---
 // src/components/FAQ.astro — preguntas frecuentes
 import contenido from "../data/contenido.json";
+import { contacto } from "../lib/contacto";
 const { faqs } = contenido;
 const iniciales = faqs.slice(0, 6);
 const extras = faqs.slice(6);
@@ -10,7 +11,7 @@ const extras = faqs.slice(6);
   <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.4fr]">
     <div>
       <h2 class="text-3xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight">Preguntas frecuentes</h2>
-      <p class="mt-4 max-w-md text-lg leading-relaxed text-mist">Todo lo que necesitas saber antes de empezar. Si te queda alguna duda, búscanos en nuestro canal de WhatsApp.</p>
+      <p class="mt-4 max-w-md text-lg leading-relaxed text-mist">Todo lo que necesitas saber antes de empezar. Si te queda alguna duda, {contacto(Astro.url).socio ? "escríbenos por WhatsApp" : "búscanos en nuestro canal de WhatsApp"}.</p>
       <div class="mt-8 overflow-hidden rounded-2xl ring-1 ring-white/10 bg-night">
         <video class="aspect-video w-full object-cover" controls preload="metadata" poster="/video_portada.jpg">
           <source src="/video_faq.mp4" type="video/mp4" />

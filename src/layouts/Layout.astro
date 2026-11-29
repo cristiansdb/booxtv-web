@@ -12,16 +12,19 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Página de socio: no se indexa y su dirección principal es booxtv.com */
+  socio?: boolean;
 }
 
 const {
   title = `${site.name.toUpperCase()} | Entretenimiento Digital`,
   description = hero.descripcion,
   image = "/og-booxtv.jpg",
+  socio = false,
 } = Astro.props;
 
 const canonicalURL = new URL(
-  Astro.url.pathname,
+  socio ? "/" : Astro.url.pathname,
   Astro.site || "https://booxtv.com",
 );
 ---
@@ -38,6 +41,7 @@ const canonicalURL = new URL(
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {socio && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />

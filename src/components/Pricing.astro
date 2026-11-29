@@ -1,9 +1,10 @@
 ---
 // src/components/Pricing.astro
 import contenido from '../data/contenido.json';
-const { planes, site } = contenido;
+import { contacto } from '../lib/contacto';
+const { planes } = contenido;
 
-const link = (_msg: string) => site.whatsappLink; // todos los botones van al canal de WhatsApp
+const link = contacto(Astro.url).link; // canal en booxtv.com; chat del socio (con mensaje) en /s/<codigo>
 const nombre = (n: string) => n.charAt(0) + n.slice(1).toLowerCase();
 const logoRecortado = (src: string) => src.replace(/boox_(tv_)?(\w+?)_logo\.png$/, "plan-$2.png");
 ---
@@ -48,11 +49,11 @@ const logoRecortado = (src: string) => src.replace(/boox_(tv_)?(\w+?)_logo\.png$
           </ul>
 
           <div class="mt-8 grid gap-2.5">
-            <a href={link(`Hola, quisiera contratar un plan ${plan.nombre}`)} target="_blank" rel="noopener noreferrer"
+            <a href={link(`Hola, quiero contratar el plan ${nombre(plan.nombre)} de BooxTV`)} target="_blank" rel="noopener noreferrer"
               class={`rounded-xl py-3.5 text-center font-bold transition-colors ${plan.destacado ? 'bg-boox text-black hover:bg-yellow-400' : 'bg-white text-black hover:bg-white/85'}`}>
               Contratar {nombre(plan.nombre)}
             </a>
-            <a href={link(`Hola, quisiera una prueba gratis del plan ${plan.nombre}`)} target="_blank" rel="noopener noreferrer"
+            <a href={link(`Hola, quiero una prueba gratis del plan ${nombre(plan.nombre)} de BooxTV`)} target="_blank" rel="noopener noreferrer"
               class="rounded-xl py-3.5 text-center font-semibold text-white ring-1 ring-white/20 hover:bg-white/5 transition-colors">
               Probar gratis
             </a>

@@ -1,7 +1,10 @@
 ---
 // src/components/Devices.astro — dispositivos compatibles + guía de instalación (datos de contenido.json)
 import contenido from '../data/contenido.json';
-const { guiaInstalacion, site } = contenido;
+import { contacto } from '../lib/contacto';
+const { guiaInstalacion } = contenido;
+const wa = contacto(Astro.url);
+const ayuda = { link: wa.link('Hola, necesito ayuda para instalar BooxTV'), texto: wa.socio ? 'Escríbenos por WhatsApp' : 'Búscanos en nuestro canal de WhatsApp' };
 
 const icon: Record<string, string> = {
   'samsung-lg': '<rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
@@ -63,7 +66,7 @@ const icon: Record<string, string> = {
   </div>
 </div>
 
-<script define:vars={{ guiaInstalacion, canal: site.whatsappLink }}>
+<script define:vars={{ guiaInstalacion, ayuda }}>
   const initGuide = () => {
     const modal = document.getElementById('guide-modal');
     const body = document.getElementById('guide-body');
@@ -95,7 +98,7 @@ const icon: Record<string, string> = {
     const list = (items) => `<ol class="guide-list mt-3 space-y-3">${items.map((t, i) => `
       <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-[#2563eb]/25 text-xs font-bold text-[#a9c2ff]">${i + 1}</span><span class="leading-relaxed text-white/85">${t}</span></li>`).join('')}</ol>`;
     const linkBtn = (l, primary) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="guide-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${primary ? 'bg-white text-black hover:bg-white/85' : 'ring-1 ring-white/25 hover:bg-white/10'} transition-colors">${l.label}</a>`;
-    const help = `<div class="mt-6 rounded-xl bg-white/[0.04] p-4 text-sm ${mist}">¿Te atoraste en algún paso? <a href="${canal}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline underline-offset-4">Búscanos en nuestro canal de WhatsApp</a>.</div>`;
+    const help = `<div class="mt-6 rounded-xl bg-white/[0.04] p-4 text-sm ${mist}">¿Te atoraste en algún paso? <a href="${ayuda.link}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline underline-offset-4">${ayuda.texto}</a>.</div>`;
 
     const showApps = (dev) => {
       currentDevice = dev;

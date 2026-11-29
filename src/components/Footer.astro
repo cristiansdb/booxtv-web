@@ -1,12 +1,14 @@
 ---
 // src/components/Footer.astro
 import contenido from '../data/contenido.json';
+import { contacto } from '../lib/contacto';
 const { site } = contenido;
 const year = new Date().getFullYear();
-const trial = site.whatsappLink; // canal de WhatsApp de BooxTV
+const wa = contacto(Astro.url);
+const trial = wa.link('Hola, tengo una duda sobre BooxTV');
 const cols = [
-  { title: "Servicio", links: [["Contenido", "#contenido"], ["Planes y precios", "#planes"], ["Qué incluye", "#incluye"]] },
-  { title: "Ayuda", links: [["Instalación por equipo", "#dispositivos"], ["Preguntas frecuentes", "#faq"], ["Canal de WhatsApp", trial]] },
+  { title: "Servicio", links: [["Contenido", wa.seccion("#contenido")], ["Planes y precios", wa.seccion("#planes")], ["Qué incluye", wa.seccion("#incluye")], ...(wa.referidos ? [["Programa de referidos", wa.referidos]] : [])] },
+  { title: "Ayuda", links: [["Instalación por equipo", wa.seccion("#dispositivos")], ["Preguntas frecuentes", wa.seccion("#faq")], [wa.socio ? "WhatsApp" : "Canal de WhatsApp", trial]] },
 ];
 ---
 
@@ -14,7 +16,7 @@ const cols = [
   <div class="mx-auto max-w-7xl px-5 py-14 md:px-10">
     <div class="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_repeat(2,1fr)]">
       <div class="col-span-2 md:col-span-1">
-        <a href="#inicio" class="inline-block"><img src="/boox.svg" alt="BooxTV" class="h-9 w-auto brightness-0 invert" /></a>
+        <a href={wa.seccion("#inicio")} class="inline-block"><img src="/boox.svg" alt="BooxTV" class="h-9 w-auto brightness-0 invert" /></a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-mist">{site.footerDesc}</p>
       </div>
       {cols.map((col) => (

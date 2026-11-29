@@ -1,0 +1,212 @@
+---
+// src/pages/s/[codigo]/referidos.astro — programa de referidos de cada socio (booxtv.com/s/01/referidos/).
+// Textos en src/data/referidos.json; precios de los planes en src/data/contenido.json.
+import Layout from '../../../layouts/Layout.astro';
+import contenido from '../../../data/contenido.json';
+import r from '../../../data/referidos.json';
+import { socios, contacto } from '../../../lib/contacto';
+
+export function getStaticPaths() {
+  return socios.map((s) => ({ params: { codigo: s.codigo } }));
+}
+
+const wa = contacto(Astro.url);
+const enlaceReferido = wa.link(`Hola, ${r.mensajeReferido.charAt(0).toLowerCase()}${r.mensajeReferido.slice(1)}`); // lo que el cliente le comparte a su amigo
+const registrar = wa.link('Hola, quiero registrar a un referido de Boox Rewards. Su número es: ');
+const dudas = wa.link('Hola, tengo una duda sobre el programa de referidos');
+
+const nombre = (n: string) => n.charAt(0) + n.slice(1).toLowerCase();
+const planes = contenido.planes.map((p) => ({ nombre: nombre(p.nombre), precio: Number(p.precio) }));
+const caro = planes[planes.length - 1].precio;
+const medio = planes[1].precio;
+---
+
+<Layout
+  title="Boox Rewards | Programa de referidos de BooxTV"
+  description="Conoce el programa de referidos de BooxTV, cómo participar y sus términos y condiciones."
+  socio
+>
+  <!-- Portada -->
+  <section class="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_20%,rgba(59,21,120,0.6),transparent_60%)]" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 md:px-10 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-boox">{r.programa} · Programa de referidos</p>
+        <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.04]">{r.titulo}</h1>
+        <p class="mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-white/80">{r.descripcion}</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#como" class="inline-flex items-center justify-center rounded-xl bg-boox px-7 py-4 font-bold text-black hover:bg-yellow-400 transition-colors">Cómo referir</a>
+          <a href="#condiciones" class="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/5 px-7 py-4 font-semibold hover:bg-white/10 transition-colors">Términos y condiciones</a>
+        </div>
+        <p class="mt-4 text-sm text-mist">{r.avisoInicio}</p>
+      </div>
+      <div class="rounded-3xl bg-gradient-to-b from-[#1c1650] to-deep p-8 text-center ring-2 ring-boox/70">
+        <p class="text-[5.5rem] font-extrabold leading-none tracking-[-0.05em] text-boox">30</p>
+        <p class="mt-1 text-2xl font-bold">días adicionales</p>
+        <p class="mt-3 text-mist">Por cada referido válido.<br />Sin límite de referidos.</p>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-12 grid max-w-7xl grid-cols-3 divide-x divide-line px-5 md:px-10">
+      {r.datos.map((d) => (
+        <div class="px-2 text-center">
+          <p class="font-bold text-white md:text-xl">{d.valor}</p>
+          <p class="text-xs md:text-sm text-mist">{d.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section id="como" class="scroll-mt-20 border-y border-line bg-night/60 py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <h2 class="text-3xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight">¿Cómo referir?</h2>
+      <p class="mt-3 text-lg text-mist">{r.pasosIntro}</p>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        {r.pasos.map((p, i) => (
+          <article class="flex flex-col rounded-2xl bg-deep p-7 ring-1 ring-line">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-boox font-extrabold text-black">{i + 1}</span>
+            <h3 class="mt-5 text-lg font-bold">{p.titulo}</h3>
+            <p class="mt-2 leading-relaxed text-mist">{p.texto}</p>
+            {i === 0 && (
+              <div class="mt-5 grid gap-2.5">
+                <button type="button" id="copiar" data-link={enlaceReferido}
+                  class="rounded-xl bg-white py-3 text-center font-bold text-black hover:bg-white/85 transition-colors">Copiar enlace para compartir</button>
+                <a href={enlaceReferido} target="_blank" rel="noopener noreferrer"
+                  class="rounded-xl py-3 text-center font-semibold ring-1 ring-white/20 hover:bg-white/5 transition-colors">Abrir el WhatsApp de referidos ↗</a>
+                <p id="copiado" class="hidden text-center text-sm text-boox" role="status">Enlace copiado. Pégalo en el chat con tu amigo.</p>
+              </div>
+            )}
+            {i === 1 && (
+              <a href={registrar} target="_blank" rel="noopener noreferrer"
+                class="mt-5 rounded-xl bg-white py-3 text-center font-bold text-black hover:bg-white/85 transition-colors">Registrar a mi referido ↗</a>
+            )}
+            {i === 2 && (
+              <p class="mt-5 rounded-xl bg-white/[0.06] p-4 text-sm leading-relaxed text-white/90 ring-1 ring-white/10">{r.mensajeReferido}</p>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-8 rounded-r-xl border-l-4 border-boox bg-white/[0.04] p-4 text-white/85"><b>Importante:</b> {r.importante}</p>
+    </div>
+  </section>
+
+  <!-- Calculadora -->
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 md:px-10">
+      <h2 class="text-3xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight">Calcula tu recompensa</h2>
+      <p class="mt-3 max-w-3xl text-lg text-mist">{r.calculadora.intro}</p>
+
+      <div class="mt-10 grid gap-8 rounded-2xl bg-night p-6 ring-1 ring-line md:grid-cols-2 md:items-center md:p-8">
+        <div class="grid gap-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Tu plan a extender</span>
+            <select id="own" class="w-full rounded-xl bg-deep px-4 py-3 ring-1 ring-white/15">
+              {planes.map((p) => <option value={p.precio} selected={p.precio === caro}>{p.nombre} — ${p.precio}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Plan de tu referido</span>
+            <select id="friend" class="w-full rounded-xl bg-deep px-4 py-3 ring-1 ring-white/15">
+              {planes.map((p) => <option value={p.precio} selected={p.precio === medio}>{p.nombre} — ${p.precio}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="rounded-xl bg-deep p-6 text-center ring-1 ring-white/10" aria-live="polite">
+          <p class="text-sm text-mist">Diferencia que debes cubrir</p>
+          <p id="price" class="mt-1 text-5xl font-extrabold tracking-[-0.04em] text-boox">${caro - medio}</p>
+          <p class="text-sm text-mist">MXN · precios regulares</p>
+          <p id="result" class="mt-3 font-semibold">30 días adicionales al cubrir la diferencia.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full min-w-[420px] text-center text-sm">
+          <thead>
+            <tr class="text-mist"><th class="py-3 pr-3 text-left font-semibold">Tu plan / Referido</th>{planes.map((p) => <th class="py-3 font-semibold">{p.nombre}</th>)}</tr>
+          </thead>
+          <tbody class="divide-y divide-line border-t border-line">
+            {planes.map((tuyo) => (
+              <tr><td class="py-3 pr-3 text-left font-semibold">{tuyo.nombre}</td>{planes.map((suyo) => <td class="py-3 text-white/85">${Math.max(0, tuyo.precio - suyo.precio)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-mist">{r.calculadora.nota}</p>
+    </div>
+  </section>
+
+  <!-- Términos -->
+  <section id="condiciones" class="scroll-mt-20 border-y border-line bg-night/60 py-16 md:py-24">
+    <div class="mx-auto max-w-4xl px-5 md:px-10">
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-boox">Reglamento del programa</p>
+      <h2 class="mt-3 text-3xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight">Términos y condiciones</h2>
+      <p class="mt-3 text-lg text-mist">Lee las condiciones completas antes de participar.</p>
+      <ol class="mt-8 divide-y divide-line border-y border-line">
+        {r.terminos.map((t, i) => (
+          <li class="py-5">
+            <h3 class="font-bold">{i + 1}. {t.titulo}</h3>
+            <p class="mt-1.5 leading-relaxed text-mist">{t.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-4xl px-5 md:px-10">
+      <h2 class="text-3xl md:text-[2.75rem] font-extrabold tracking-[-0.03em] leading-tight">Preguntas frecuentes</h2>
+      <div class="mt-8 divide-y divide-line border-y border-line">
+        {r.faqs.map((f) => (
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold hover:text-boox transition-colors">
+              <span>{f.pregunta}</span><span class="text-2xl text-mist group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 pr-10 leading-relaxed text-mist">{f.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="px-5 pb-20 md:px-10 md:pb-28">
+    <div class="mx-auto max-w-7xl rounded-[2rem] bg-gradient-to-br from-violet via-deep to-night px-6 py-14 text-center ring-1 ring-white/10 md:px-16 md:py-20">
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-[-0.03em]">Refiere. Gana. Disfruta.</h2>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-white/75">Comparte el entretenimiento y acumula más días de BooxTV.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="#como" class="rounded-full bg-boox px-8 py-4 font-bold text-black hover:bg-yellow-400 transition-colors">Empezar a referir</a>
+        <a href={dudas} target="_blank" rel="noopener noreferrer" class="rounded-full px-8 py-4 font-semibold ring-1 ring-white/30 hover:bg-white/10 transition-colors">Tengo una duda</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const own = document.getElementById('own') as HTMLSelectElement | null;
+  const friend = document.getElementById('friend') as HTMLSelectElement | null;
+  const calc = () => {
+    if (!own || !friend) return;
+    const n = Math.max(0, Number(own.value) - Number(friend.value));
+    document.getElementById('price')!.textContent = '$' + n;
+    document.getElementById('result')!.textContent = n ? '30 días adicionales al cubrir la diferencia.' : '30 días adicionales sin costo.';
+  };
+  own?.addEventListener('change', calc);
+  friend?.addEventListener('change', calc);
+  calc();
+
+  const btn = document.getElementById('copiar');
+  btn?.addEventListener('click', async () => {
+    const link = btn.getAttribute('data-link') || '';
+    try { await navigator.clipboard.writeText(link); }
+    catch {
+      const t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch {}
+      t.remove();
+    }
+    document.getElementById('copiado')?.classList.remove('hidden');
+  });
+</script>

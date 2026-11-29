@@ -1,0 +1,15 @@
+---
+// src/pages/s/[codigo].astro — booxtv.com/s/01 … una página por socio.
+// Es la misma página, pero todos los botones van al WhatsApp del socio (src/data/socios.json).
+import Layout from '../../layouts/Layout.astro';
+import Inicio from '../../components/Inicio.astro';
+import { socios } from '../../lib/contacto';
+
+export function getStaticPaths() {
+  return socios.map((s) => ({ params: { codigo: s.codigo } }));
+}
+---
+
+<Layout title="BooxTV | Películas, series y deportes en vivo" socio>
+  <Inicio />
+</Layout>

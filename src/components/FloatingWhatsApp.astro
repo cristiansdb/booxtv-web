@@ -1,8 +1,7 @@
 ---
 // src/components/FloatingWhatsApp.astro
-import contenido from '../data/contenido.json';
-const { site } = contenido;
-const waLink = `${site.whatsappLink}`;
+import { contacto } from '../lib/contacto';
+const waLink = contacto(Astro.url).link('Hola, me interesa BooxTV');
 ---
 
 <a href={waLink} target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de BooxTV"
