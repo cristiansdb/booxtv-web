@@ -4,51 +4,152 @@
   "descripcion": "Invita a tus amigos y familiares a BooxTV y obtén 30 días adicionales de servicio por cada referido válido.",
   "avisoInicio": "Si tu referido contrata un plan más barato que el tuyo, cubres la diferencia. Consulta las condiciones.",
   "datos": [
-    { "valor": "Sin límite", "texto": "de referidos válidos" },
-    { "valor": "Hasta 48 h", "texto": "para aplicar la recompensa" },
-    { "valor": "Acumulables", "texto": "en tu cuenta actual" }
+    {
+      "valor": "Sin límite",
+      "texto": "de referidos válidos"
+    },
+    {
+      "valor": "Hasta 48 h",
+      "texto": "para aplicar la recompensa"
+    },
+    {
+      "valor": "Acumulables",
+      "texto": "en tu cuenta actual"
+    }
   ],
   "pasosIntro": "Completa los tres pasos antes de que tu amigo o familiar contrate.",
   "pasos": [
-    { "titulo": "Comparte el enlace de referidos", "texto": "Mándale a tu amigo el enlace de abajo. Tu referido deberá comunicarse y contratar exclusivamente a través de este WhatsApp." },
-    { "titulo": "Registra a tu referido", "texto": "Envía por este mismo WhatsApp el número de teléfono de tu referido, con su autorización, antes de que realice su contratación." },
-    { "titulo": "Que tu referido te identifique", "texto": "Al comunicarse y antes de contratar, deberá enviar este mensaje (el enlace ya lo trae escrito; solo debe poner tu número):" }
+    {
+      "titulo": "Envía tu invitación",
+      "texto": "Escribe tu número y el de tu referido. Al dar clic se abrirá WhatsApp con tu invitación lista para enviársela."
+    },
+    {
+      "titulo": "Registra a tu referido",
+      "texto": "Con los mismos números, envíanos el registro por WhatsApp antes de que tu referido contrate. WhatsApp abrirá el mensaje listo: solo presiona Enviar."
+    },
+    {
+      "titulo": "Tu referido solicita su prueba",
+      "texto": "Cuando tu amigo abra el enlace de tu invitación, se abrirá nuestro WhatsApp con un mensaje que ya incluye tu número. Solo tiene que enviarlo antes de contratar."
+    }
   ],
-  "mensajeReferido": "Me refirió el número (XXXXXXXXXX) para probar Boox TV.",
+  "mensajeReferido": "Hola, me invitó el número {tu} y quiero probar Boox TV.",
   "importante": "Si la contratación o el pago se realiza por otro número de WhatsApp, no se otorgará la recompensa, sin excepciones.",
   "calculadora": {
     "intro": "Selecciona tu plan y el que contratará tu referido. Si tienes Súper Combo, selecciona el plan individual que deseas extender.",
     "nota": "Ejemplos en pesos mexicanos. No aplica a contrataciones promocionales. El cálculo no confirma que un referido sea válido."
   },
   "terminos": [
-    { "titulo": "Clientes activos", "texto": "Para participar, deberás contar con un plan activo de BooxTV al registrar a tu referido y solicitar la recompensa." },
-    { "titulo": "Plan igual", "texto": "Si tu referido contrata el mismo plan que tienes actualmente, recibirás 30 días adicionales de ese plan sin costo." },
-    { "titulo": "Plan inferior", "texto": "Si tu referido contrata un plan de menor precio, deberás cubrir la diferencia entre los precios regulares de ambos planes para recibir los 30 días adicionales. Si no cubres la diferencia, no se aplicará la recompensa. No habrá excepciones." },
-    { "titulo": "Plan superior", "texto": "Si tu referido contrata un plan de mayor precio, recibirás únicamente 30 días adicionales de tu plan actual, sin beneficios extra, devoluciones ni saldos a favor." },
-    { "titulo": "Cambio a un plan inferior", "texto": "Si después de la contratación de tu referido decides cambiar a un plan de menor precio, no se otorgarán devoluciones, compensaciones económicas ni saldos a favor por la diferencia." },
-    { "titulo": "Canal exclusivo", "texto": "El registro, la contratación y el pago del referido deberán gestionarse exclusivamente a través del WhatsApp del enlace de referidos que compartiste. Si se realizan a través de otro número de BooxTV, no se otorgará recompensa, sin excepciones." },
-    { "titulo": "Cuenta actual", "texto": "La recompensa consiste en extender 30 días tu cuenta actual, manteniendo el servicio para 3 dispositivos simultáneos. No se otorgarán cuentas nuevas ni dispositivos adicionales." },
-    { "titulo": "Súper Combo", "texto": "Si tienes Súper Combo, podrás elegir únicamente uno de los planes que lo integran para extenderlo 30 días. La diferencia se calculará sobre el precio regular individual del plan seleccionado, no sobre el precio del Súper Combo, y deberán cumplirse las demás condiciones." },
-    { "titulo": "Nuevos clientes", "texto": "Solo podrán ser referidas personas que nunca hayan contratado BooxTV. No serán válidos clientes activos, exclientes ni personas que hayan contratado antes utilizando otras cuentas o números." },
-    { "titulo": "Una recompensa por referido", "texto": "Cada referido podrá generar una recompensa por única ocasión, correspondiente a su primera contratación válida. Las renovaciones o contrataciones posteriores no generan nuevas recompensas." },
-    { "titulo": "Sin límite y acumulables", "texto": "No existe un límite de referidos. Por cada referido válido podrás recibir 30 días adicionales, siempre que se cumplan las condiciones. Los días se añadirán a la fecha de vencimiento del plan correspondiente." },
-    { "titulo": "Sin autorreferidos", "texto": "No podrás referirte a ti mismo mediante otros números de teléfono, cuentas, correos electrónicos o identidades." },
-    { "titulo": "Registro previo obligatorio", "texto": "Debes completar los tres pasos del programa antes de la contratación. No se aceptarán registros retroactivos ni reclamaciones de contrataciones previas que no cumplan el proceso." },
-    { "titulo": "Recompensas intransferibles", "texto": "Los días obtenidos no podrán venderse, regalarse, transferirse a otras cuentas ni canjearse por dinero en efectivo." },
-    { "titulo": "No acumulable con promociones", "texto": "El programa no es combinable con promociones, descuentos, cupones ni precios especiales. Las contrataciones realizadas bajo esas condiciones no generarán recompensas." },
-    { "titulo": "Confirmación del pago", "texto": "El referido deberá pagar completamente una contratación de al menos 30 días de servicio. Las pruebas gratuitas, pagos incompletos, pagos cancelados, devoluciones y contracargos no generan recompensas." },
-    { "titulo": "Referidos duplicados", "texto": "Si dos o más clientes registran a la misma persona, solo se reconocerá al primer cliente que haya completado correctamente el registro, siempre que el referido confirme quién lo invitó. No se otorgarán recompensas duplicadas." },
-    { "titulo": "Prevención de fraudes", "texto": "BooxTV podrá invalidar los registros o recompensas cuando se compruebe información falsa, manipulación, autorreferidos o cualquier intento de obtener beneficios de manera indebida." },
-    { "titulo": "Uso responsable", "texto": "Comparte el programa con amigos, familiares y conocidos. No se permiten envíos masivos no solicitados, publicidad engañosa, suplantación de BooxTV ni solicitudes de pago en su nombre." },
-    { "titulo": "Validación y plazo de aplicación", "texto": "La recompensa se aplicará en un plazo máximo de 48 horas naturales a partir de la confirmación del pago, la validación de todos los requisitos y, cuando corresponda, el pago de la diferencia. Registrar un referido no garantiza por sí solo una recompensa." },
-    { "titulo": "Modificación o finalización", "texto": "BooxTV podrá modificar, suspender o finalizar el programa mediante aviso en sus canales oficiales, respetando las recompensas válidamente obtenidas con anterioridad." },
-    { "titulo": "Aceptación", "texto": "Participar implica aceptar estas condiciones. El incumplimiento de los requisitos invalidará la recompensa correspondiente." }
+    {
+      "titulo": "Clientes activos",
+      "texto": "Para participar, deberás contar con un plan activo de BooxTV al registrar a tu referido y solicitar la recompensa."
+    },
+    {
+      "titulo": "Plan igual",
+      "texto": "Si tu referido contrata el mismo plan que tienes actualmente, recibirás 30 días adicionales de ese plan sin costo."
+    },
+    {
+      "titulo": "Plan inferior",
+      "texto": "Si tu referido contrata un plan de menor precio, deberás cubrir la diferencia entre los precios regulares de ambos planes para recibir los 30 días adicionales. Si no cubres la diferencia, no se aplicará la recompensa. No habrá excepciones."
+    },
+    {
+      "titulo": "Plan superior",
+      "texto": "Si tu referido contrata un plan de mayor precio, recibirás únicamente 30 días adicionales de tu plan actual, sin beneficios extra, devoluciones ni saldos a favor."
+    },
+    {
+      "titulo": "Cambio a un plan inferior",
+      "texto": "Si después de la contratación de tu referido decides cambiar a un plan de menor precio, no se otorgarán devoluciones, compensaciones económicas ni saldos a favor por la diferencia."
+    },
+    {
+      "titulo": "Canal exclusivo",
+      "texto": "El registro, la contratación y el pago del referido deberán gestionarse exclusivamente a través del WhatsApp del enlace de tu invitación. Si se realizan a través de otro número de BooxTV, no se otorgará recompensa, sin excepciones."
+    },
+    {
+      "titulo": "Cuenta actual",
+      "texto": "La recompensa consiste en extender 30 días tu cuenta actual, manteniendo el servicio para 3 dispositivos simultáneos. No se otorgarán cuentas nuevas ni dispositivos adicionales."
+    },
+    {
+      "titulo": "Súper Combo",
+      "texto": "Si tienes Súper Combo, podrás elegir únicamente uno de los planes que lo integran para extenderlo 30 días. La diferencia se calculará sobre el precio regular individual del plan seleccionado, no sobre el precio del Súper Combo, y deberán cumplirse las demás condiciones."
+    },
+    {
+      "titulo": "Nuevos clientes",
+      "texto": "Solo podrán ser referidas personas que nunca hayan contratado BooxTV. No serán válidos clientes activos, exclientes ni personas que hayan contratado antes utilizando otras cuentas o números."
+    },
+    {
+      "titulo": "Una recompensa por referido",
+      "texto": "Cada referido podrá generar una recompensa por única ocasión, correspondiente a su primera contratación válida. Las renovaciones o contrataciones posteriores no generan nuevas recompensas."
+    },
+    {
+      "titulo": "Sin límite y acumulables",
+      "texto": "No existe un límite de referidos. Por cada referido válido podrás recibir 30 días adicionales, siempre que se cumplan las condiciones. Los días se añadirán a la fecha de vencimiento del plan correspondiente."
+    },
+    {
+      "titulo": "Sin autorreferidos",
+      "texto": "No podrás referirte a ti mismo mediante otros números de teléfono, cuentas, correos electrónicos o identidades."
+    },
+    {
+      "titulo": "Registro previo obligatorio",
+      "texto": "Debes completar los tres pasos del programa antes de la contratación. No se aceptarán registros retroactivos ni reclamaciones de contrataciones previas que no cumplan el proceso."
+    },
+    {
+      "titulo": "Recompensas intransferibles",
+      "texto": "Los días obtenidos no podrán venderse, regalarse, transferirse a otras cuentas ni canjearse por dinero en efectivo."
+    },
+    {
+      "titulo": "No acumulable con promociones",
+      "texto": "El programa no es combinable con promociones, descuentos, cupones ni precios especiales. Las contrataciones realizadas bajo esas condiciones no generarán recompensas."
+    },
+    {
+      "titulo": "Confirmación del pago",
+      "texto": "El referido deberá pagar completamente una contratación de al menos 30 días de servicio. Las pruebas gratuitas, pagos incompletos, pagos cancelados, devoluciones y contracargos no generan recompensas."
+    },
+    {
+      "titulo": "Referidos duplicados",
+      "texto": "Si dos o más clientes registran a la misma persona, solo se reconocerá al primer cliente que haya completado correctamente el registro, siempre que el referido confirme quién lo invitó. No se otorgarán recompensas duplicadas."
+    },
+    {
+      "titulo": "Prevención de fraudes",
+      "texto": "BooxTV podrá invalidar los registros o recompensas cuando se compruebe información falsa, manipulación, autorreferidos o cualquier intento de obtener beneficios de manera indebida."
+    },
+    {
+      "titulo": "Uso responsable",
+      "texto": "Comparte el programa con amigos, familiares y conocidos. No se permiten envíos masivos no solicitados, publicidad engañosa, suplantación de BooxTV ni solicitudes de pago en su nombre."
+    },
+    {
+      "titulo": "Validación y plazo de aplicación",
+      "texto": "La recompensa se aplicará en un plazo máximo de 48 horas naturales a partir de la confirmación del pago, la validación de todos los requisitos y, cuando corresponda, el pago de la diferencia. Registrar un referido no garantiza por sí solo una recompensa."
+    },
+    {
+      "titulo": "Modificación o finalización",
+      "texto": "BooxTV podrá modificar, suspender o finalizar el programa mediante aviso en sus canales oficiales, respetando las recompensas válidamente obtenidas con anterioridad."
+    },
+    {
+      "titulo": "Aceptación",
+      "texto": "Participar implica aceptar estas condiciones. El incumplimiento de los requisitos invalidará la recompensa correspondiente."
+    }
   ],
   "faqs": [
-    { "pregunta": "¿Puedo referir a más de una persona?", "respuesta": "Sí. No hay límite. Cada referido válido genera 30 días adicionales, sujetos a las condiciones del programa." },
-    { "pregunta": "¿Qué sucede si mi referido compra un plan más económico?", "respuesta": "Debes pagar la diferencia entre los precios regulares de los planes para obtener los 30 días adicionales de tu plan. Consulta la calculadora." },
-    { "pregunta": "¿Puedo combinar una promoción con el programa?", "respuesta": "No. Los descuentos, cupones y precios especiales no son combinables con las recompensas por referidos." },
-    { "pregunta": "¿Cuándo recibiré mi recompensa?", "respuesta": "En un máximo de 48 horas naturales después de confirmar el pago, validar los requisitos y recibir la diferencia, si corresponde." },
-    { "pregunta": "¿Puedo invitar a alguien que ya tuvo BooxTV?", "respuesta": "No. El programa está reservado a personas que nunca hayan contratado el servicio." }
-  ]
+    {
+      "pregunta": "¿Puedo referir a más de una persona?",
+      "respuesta": "Sí. No hay límite. Cada referido válido genera 30 días adicionales, sujetos a las condiciones del programa."
+    },
+    {
+      "pregunta": "¿Qué sucede si mi referido compra un plan más económico?",
+      "respuesta": "Debes pagar la diferencia entre los precios regulares de los planes para obtener los 30 días adicionales de tu plan. Consulta la calculadora."
+    },
+    {
+      "pregunta": "¿Puedo combinar una promoción con el programa?",
+      "respuesta": "No. Los descuentos, cupones y precios especiales no son combinables con las recompensas por referidos."
+    },
+    {
+      "pregunta": "¿Cuándo recibiré mi recompensa?",
+      "respuesta": "En un máximo de 48 horas naturales después de confirmar el pago, validar los requisitos y recibir la diferencia, si corresponde."
+    },
+    {
+      "pregunta": "¿Puedo invitar a alguien que ya tuvo BooxTV?",
+      "respuesta": "No. El programa está reservado a personas que nunca hayan contratado el servicio."
+    }
+  ],
+  "invitacion": "¡Hola! 👋 Te comparto mi enlace para que pruebes Boox TV: películas, series, deportes y TV en vivo, con prueba gratis de 2 horas. Da clic y envía el mensaje:\n\n{mensaje}\n\nDa clic aquí: {enlace}",
+  "registro": "¡Hola! Quiero registrar a mi referido en Boox Rewards.\nMi número: {tu}\nNúmero de mi referido: {referido}"
 }
