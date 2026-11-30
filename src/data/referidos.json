@@ -32,7 +32,7 @@
       "texto": "Cuando tu amigo abra el enlace de tu invitación, se abrirá nuestro WhatsApp con un mensaje que ya incluye tu número. Solo tiene que enviarlo antes de contratar."
     }
   ],
-  "mensajeReferido": "Hola, me invitó el número {tu} y quiero probar Boox TV.",
+  "mensajeReferido": "Hola, quiero probar Boox TV.\nMe recomendó el número {tu}.",
   "importante": "Si la contratación o el pago se realiza por otro número de WhatsApp, no se otorgará la recompensa, sin excepciones.",
   "calculadora": {
     "intro": "Selecciona tu plan y el que contratará tu referido. Si tienes Súper Combo, selecciona el plan individual que deseas extender.",
@@ -150,6 +150,6 @@
       "respuesta": "No. El programa está reservado a personas que nunca hayan contratado el servicio."
     }
   ],
-  "invitacion": "¡Hola! 👋 Te comparto mi enlace para que pruebes Boox TV: películas, series, deportes y TV en vivo, con prueba gratis de 2 horas. Da clic y envía el mensaje:\n\n{mensaje}\n\nDa clic aquí: {enlace}",
+  "invitacion": "¡Hola! Te recomiendo Boox TV: películas, series, deportes y TV en vivo. Puedes probarlo gratis 2 horas.\n\nPídelo aquí, solo da clic y envía el mensaje:\n{enlace}",
   "registro": "¡Hola! Quiero registrar a mi referido en Boox Rewards.\nMi número: {tu}\nNúmero de mi referido: {referido}"
 }
